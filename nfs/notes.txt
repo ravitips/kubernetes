@@ -32,7 +32,7 @@ no_root_squash – This will allow the root user from the client to connect to t
 designated directory.
 ## Use the exportfs command to export all shared folders you registered in the
 /etc/exports file after making the appropriate changes
-sudo exportfs -rv
+sudo exportfs -rav
 ## Restart the NFS kernel server to apply the configuration changes
 sudo systemctl restart nfs-kernel-server
 
