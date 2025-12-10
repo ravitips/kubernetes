@@ -1,0 +1,23 @@
+## Open the exports file in the /etc directory for permission to access the host server
+machine
+...
+sudo vi /etc/exports
+Add the following code to the file:
+/data *(rw,sync,no_root_squash)
+Note: Exit the file and save the changes
+...
+Here:
+/data – is the share folder which server wants to share
+rw – This will all the clients to read and write the files to the share directory.
+sync – which will confirm the shared directory once the changes are committed.
+no_root_squash – This will allow the root user from the client to connect to the
+designated directory.
+## Use the exportfs command to export all shared folders you registered in the
+/etc/exports file after making the appropriate changes
+sudo exportfs -rv
+## Restart the NFS kernel server to apply the configuration changes
+sudo systemctl restart nfs-kernel-server
+## Deploy NFS client on worker nodes
+sudo apt install nfs-common
+
+
