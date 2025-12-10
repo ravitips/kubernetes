@@ -21,3 +21,9 @@ sudo systemctl restart nfs-kernel-server
 sudo apt install nfs-common
 
 
+to test mount:
+sudo mkdir -p /mnt/nfs
+sudo mount <nfs-server-ip>:/data /mnt/nfs    (serverip should be private ip) also in yaml file
+ls /mnt/nfs
+
+
