@@ -35,6 +35,14 @@ designated directory.
 sudo exportfs -rv
 ## Restart the NFS kernel server to apply the configuration changes
 sudo systemctl restart nfs-kernel-server
+
+
+
+
+
+
+
+
 ## Deploy NFS client on worker nodes
 sudo apt install nfs-common
 
