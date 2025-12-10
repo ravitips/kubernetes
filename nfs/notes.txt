@@ -26,4 +26,5 @@ sudo mkdir -p /mnt/nfs
 sudo mount <nfs-server-ip>:/data /mnt/nfs    (serverip should be private ip) also in yaml file
 ls /mnt/nfs
 
+sudo umount /mnt/nfs
 
