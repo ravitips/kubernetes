@@ -12,12 +12,13 @@ spec:
       labels:
         app: flask-backend
     spec:
+      imagePullSecrets:
+        - name: dockerhub-secret   # <-- reference the secret created in secrets.yaml
       containers:
         - name: flask-backend
-          image: yourdocker/flask-backend:v1   # CHANGE THIS
+          image: reyvi/my-backend
           ports:
             - containerPort: 5000
-
 ---
 apiVersion: v1
 kind: Service
@@ -28,7 +29,6 @@ spec:
   selector:
     app: flask-backend
   ports:
-    - port: 80              # service port
-      targetPort: 5000      # flask container port
-      nodePort: 30050       # node port (accessible from outside)
-
+    - port: 80
+      targetPort: 5000
+      nodePort: 30050
