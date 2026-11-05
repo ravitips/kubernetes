@@ -16,7 +16,7 @@ spec:
         - name: dockerhub-secret   # <-- reference the secret created in secrets.yaml
       containers:
         - name: flask-backend
-          image: reyvi/july-be-image
+          image: reyvi123/july-be-image
           ports:
             - containerPort: 5000
           resources:
