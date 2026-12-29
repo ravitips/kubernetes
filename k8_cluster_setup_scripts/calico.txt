@@ -1,0 +1,5 @@
+curl -fsSL \
+https://raw.githubusercontent.com/projectcalico/calico/v3.31.7/manifests/calico.yaml \
+-o calico.yaml
+
+kubectl apply -f calico.yaml
